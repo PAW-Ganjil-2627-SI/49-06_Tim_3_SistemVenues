@@ -1,8 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.app')
+
+@section('head-element')
     <title>Manajemen Lapangan - Sistem Venues</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -29,23 +27,9 @@
             color: #FAF6F0;
         }
     </style>
-</head>
-<body>
-    <nav class="navbar navbar-venue px-4 py-3 mb-4">
-        <div class="container d-flex justify-content-between align-items-center">
-            <span class="navbar-brand text-white fw-bold mb-0">Sistem Manajemen Venues</span>
+@endsection
 
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-light small">{{ auth()->user()->name ?? 'User' }}</span>
-                <span class="badge bg-secondary text-uppercase">{{ auth()->user()->role ?? 'staff' }}</span>
-                <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
+@section('content')
     <div class="container pb-5">
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -181,7 +165,8 @@
             </div>
         </div>
     </div>
+@endsection
 
+@section('script-element')
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endsection
