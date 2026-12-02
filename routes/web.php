@@ -1,26 +1,45 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LapanganController;
+use App\Http\Controllers\InstructorController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 
 // Route untuk tamu (belum login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 });
-    Route::get('/', [HomeController::class, 'index']);
-    Route::get('/pelanggan/tambah', [HomeController::class, 'create']);
-    Route::post('/pelanggan/simpan', [HomeController::class, 'store']);
-    Route::get('/pelanggan/edit/{id}', [HomeController::class, 'edit']);
-    Route::post('/pelanggan/update/{id}', [HomeController::class, 'update']);
+
+Route::get('/', function () {
+    return view('welcome');
+});
 
 // Route yang wajib login
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Masukkan route lapanganmu di sini (sesuaikan dengan nama route punyamu)
-    Route::get('/', [LapanganController::class, 'index'])->name('lapangan.index');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
+
+    Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan');
+    Route::get('/pelanggan/tambah', [PelangganController::class, 'create'])->name('pelanggan.add');
+    Route::post('/pelanggan/simpan', [PelangganController::class, 'store'])->name('pelanggan.save');
+    Route::get('/pelanggan/edit/{id}', [PelangganController::class, 'edit'])->name('pelanggan.edit');
+    Route::post('/pelanggan/update/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
+
+    Route::get('/intructor', [InstructorController::class, 'index'])->name('intructor');
+    Route::get('/intructor/form/{id?}', [InstructorController::class, 'formPage'])->name('intructor.form');
+    Route::post('/intructor', [InstructorController::class, 'storeNewInstructor'])->name('intructor.post');
+    Route::put('/intructor/{id}', [InstructorController::class, 'updateInstructor'])->name('intructor.update');
+    Route::delete('/intructor/{id}', [InstructorController::class, 'destroyInstructor'])->middleware('role:admin')->name('intructor.delete');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan');
     Route::resource('lapangan', LapanganController::class)->except(['index']);
 });
