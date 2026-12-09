@@ -14,6 +14,8 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <script src="https://unpkg.com/lucide@latest"></script>
+
+        @yield('head-element')
     </head>
     <body class="font-sans text-espresso-900 antialiased bg-linen-50 min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-linen-50">
@@ -24,9 +26,10 @@
             </div>
 
             <div class="w-full sm:max-w-md mt-6 px-8 py-8 bg-white shadow-sm overflow-hidden sm:rounded-xl border border-linen-200">
-                {{ $slot }}
+                @yield('content')
             </div>
         </div>
         <script>lucide.createIcons();</script>
+        @yield('script-element')
     </body>
 </html>
