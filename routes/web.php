@@ -38,3 +38,7 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/api/pelanggan', function () {
+    return \App\Models\Pelanggan::all();
+});
