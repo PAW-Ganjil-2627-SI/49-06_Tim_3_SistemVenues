@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+<<<<<<< HEAD
         $this->call(WakandaSeeder::class);
 
         User::updateOrCreate(
@@ -25,5 +26,13 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin',
             ]
         );
+=======
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
+>>>>>>> 7604f517acbcf226082e6a943330c5a7170696d0
     }
 }

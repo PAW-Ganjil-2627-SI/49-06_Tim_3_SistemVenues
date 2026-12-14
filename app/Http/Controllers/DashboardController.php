@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+<<<<<<< HEAD
 use App\Models\Instruktur;
 use App\Models\Lapangan;
 use App\Models\Member;
@@ -21,5 +22,18 @@ class DashboardController extends Controller
             'memberTerkini' => Member::orderBy('id')->take(2)->get(),
             'instrukturTerkini' => Instruktur::orderBy('id')->take(2)->get(),
         ]);
+=======
+use Illuminate\Http\Request;
+use App\Models\Pelatih;
+
+class DashboardController extends Controller
+{
+    public function index() {
+        $totalPelatih = Pelatih::count();
+        $pelatihAktif = Pelatih::where('status', 'Tersedia')->get();
+        $totalPelatihAktif = $pelatihAktif->count();
+
+        return view('dashboard', ['totalPelatih'=> $totalPelatih, 'pelatihAktif'=> $pelatihAktif, 'totalPelatihAktif'=> $totalPelatihAktif]);
+>>>>>>> 7604f517acbcf226082e6a943330c5a7170696d0
     }
 }

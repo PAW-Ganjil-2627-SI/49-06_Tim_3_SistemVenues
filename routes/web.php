@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstrukturController;
@@ -95,3 +96,43 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::get('/api/instruktur', function () {
     return response()->json(\App\Models\Instruktur::all());
 });
+=======
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LapanganController;
+use App\Http\Controllers\InstructorController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// Route yang wajib login
+Route::middleware('auth')->group(function () {
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
+
+    Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan');
+    Route::get('/pelanggan/tambah', [PelangganController::class, 'create'])->name('pelanggan.add');
+    Route::post('/pelanggan/simpan', [PelangganController::class, 'store'])->name('pelanggan.save');
+    Route::get('/pelanggan/edit/{id}', [PelangganController::class, 'edit'])->name('pelanggan.edit');
+    Route::post('/pelanggan/update/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
+
+    Route::get('/intructor', [InstructorController::class, 'index'])->name('intructor');
+    Route::get('/intructor/form/{id?}', [InstructorController::class, 'formPage'])->name('intructor.form');
+    Route::post('/intructor', [InstructorController::class, 'storeNewInstructor'])->name('intructor.post');
+    Route::put('/intructor/{id}', [InstructorController::class, 'updateInstructor'])->name('intructor.update');
+    Route::delete('/intructor/{id}', [InstructorController::class, 'destroyInstructor'])->middleware('role:admin')->name('intructor.delete');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan');
+    Route::resource('lapangan', LapanganController::class)->except(['index']);
+});
+
+require __DIR__.'/auth.php';
+>>>>>>> 7604f517acbcf226082e6a943330c5a7170696d0
