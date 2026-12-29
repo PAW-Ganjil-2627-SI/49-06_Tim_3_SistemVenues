@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Pelanggan - Wakanda Olahraga</title>
 
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <style></style>
+    @endif
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         * {
             margin: 0;
@@ -170,12 +181,9 @@
 </head>
 
 <body>
+    <x-navigation/>
 
-    <header>
-        <h1>Wakanda Olahraga</h1>
-    </header>
-
-    <main>
+    <main class="min-h-screen">
 
         <div class="judul">
             <h2>Tambah Pelanggan</h2>
@@ -264,9 +272,7 @@
 
     </main>
 
-    <footer>
-        Wakanda Olahraga © {{ date('Y') }}
-    </footer>
+    <x-footer/>
 
 </body>
 </html>

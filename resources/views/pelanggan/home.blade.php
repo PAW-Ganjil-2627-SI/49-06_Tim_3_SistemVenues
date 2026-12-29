@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sports Venue - Pelanggan</title>
 
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <style></style>
+    @endif
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         * {
             margin: 0;
@@ -247,24 +258,9 @@
 </head>
 
 <body>
+    <x-navigation/>
 
-    <header>
-        <h1>Wakanda Olahraga</h1>
-
-        <div class="header-kanan">
-            <span>
-                {{ Auth::user()->name }} |
-                {{ ucfirst(Auth::user()->role) }}
-            </span>
-
-            <form action="{{ url('/logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="logout">Logout</button>
-            </form>
-        </div>
-    </header>
-
-    <main>
+    <main class="min-h-screen">
 
         <div class="judul">
             <h2>Sistem Manajemen Venue & Olahraga</h2>
@@ -360,9 +356,7 @@
 
     </main>
 
-    <footer>
-        Sports Venue © {{ date('Y') }} - Sistem Manajemen Venue & Olahraga
-    </footer>
+    <x-footer/>
 
 </body>
 </html>
