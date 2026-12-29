@@ -7,12 +7,7 @@ use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
-
-// Route untuk tamu (belum login)
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-});
+use App\Models\Pelatih;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,7 +15,6 @@ Route::get('/', function () {
 
 // Route yang wajib login
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -43,3 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan');
     Route::resource('lapangan', LapanganController::class)->except(['index']);
 });
+
+Route::get('/api/test', function() {
+    return Pelatih::all();
+});
+
+require __DIR__.'/auth.php';

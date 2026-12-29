@@ -11,12 +11,12 @@ class PelangganController extends Controller
     {
         $pelanggan = Pelanggan::all();
 
-        return view('home', compact('pelanggan'));
+        return view('pelanggan.home', compact('pelanggan'));
     }
 
     public function create()
     {
-        return view('tambah-pelanggan');//Return view Tambah-pelanggan
+        return view('pelanggan.tambah-pelanggan');//Return view Tambah-pelanggan
     }
 
     public function store(Request $request)
@@ -45,7 +45,7 @@ class PelangganController extends Controller
     {
         $pelanggan = Pelanggan::findOrFail($id);
 
-        return view('edit-pelanggan', compact('pelanggan'));
+        return view('pelanggan.edit-pelanggan', compact('pelanggan'));
     }
 
     public function update(Request $request, $id)
