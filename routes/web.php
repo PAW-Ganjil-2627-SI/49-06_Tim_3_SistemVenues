@@ -7,6 +7,7 @@ use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Pelatih;
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,3 +41,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/pelanggan', function () {
     return \App\Models\Pelanggan::all();
 });
+Route::get('/api/test', function() {
+    return Pelatih::all();
+});
+
+require __DIR__.'/auth.php';

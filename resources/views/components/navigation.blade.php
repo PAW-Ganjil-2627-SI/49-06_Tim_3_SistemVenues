@@ -5,10 +5,13 @@
         </h1>
         <div class="flex gap-6 items-center">
             <div><a href="{{ route('dashboard') }}" class="hover:text-golden-chestnut-300">Dashboard</a></div>
+            <div><a href="{{ route('lapangan') }}" class="hover:text-golden-chestnut-300 transition">Lapangan</a></div>
+            <div><a href="/" class="hover:text-golden-chestnut-300 transition">Rental Alat</a></div>
+            <div><a href="{{ route('pelanggan') }}" class="hover:text-golden-chestnut-300 transition">Pelanggan</a></div>
             <div><a href="{{ route('intructor') }}" class="hover:text-golden-chestnut-300 transition">Instruktur</a></div>
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
+                    <x-slot:trigger>
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-hidden transition ease-in-out duration-150">
                             <div class="mr-2">{{ Auth::user()->name }}</div> | <div class="ml-2">{{ Auth::user()->role }}</div>
 
@@ -20,7 +23,7 @@
                         </button>
                     </x-slot>
 
-                    <x-slot name="content">
+                    <div>
                         <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
                         </x-dropdown-link>
@@ -35,7 +38,7 @@
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
-                    </x-slot>
+                    </div>
                 </x-dropdown>
             </div>
         </div>
