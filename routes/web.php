@@ -34,8 +34,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan');
-    Route::resource('lapangan', LapanganController::class)->except(['index']);
+   Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan.index');
+    Route::resource('lapangan', LapanganController::class)->except(['index', 'create', 'show']);
 });
 
 Route::get('/api/test', function() {
