@@ -38,6 +38,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('lapangan', LapanganController::class)->except(['index']);
 });
 
+Route::get('/api/pelanggan', function () {
+    return \App\Models\Pelanggan::all();
+});
 Route::get('/api/test', function() {
     return Pelatih::all();
 });

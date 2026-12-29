@@ -16,7 +16,7 @@ class PelangganController extends Controller
 
     public function create()
     {
-        return view('pelanggan.tambah-pelanggan');//Return view Tambah-pelanggan
+        return view('pelanggan.tambah-pelanggan');
     }
 
     public function store(Request $request)
@@ -74,7 +74,7 @@ class PelangganController extends Controller
     public function destroy($id)
     {
         $pelanggan = Pelanggan::findOrFail($id);
-        $pelanggan->delete();//delete $Pelanggan
+        $pelanggan->delete();
 
         return redirect('/')->with('success', 'Data pelanggan berhasil dihapus!');
     }
