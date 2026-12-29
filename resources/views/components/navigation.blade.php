@@ -5,7 +5,7 @@
         </h1>
         <div class="flex gap-6 items-center">
             <div><a href="{{ route('dashboard') }}" class="hover:text-golden-chestnut-300">Dashboard</a></div>
-            <div><a href="{{ route('lapangan') }}" class="hover:text-golden-chestnut-300 transition">Lapangan</a></div>
+            <div><a href="{{ route('lapangan.index') }}" class="hover:text-golden-chestnut-300 transition">Lapangan</a></div>
             <div><a href="/" class="hover:text-golden-chestnut-300 transition">Rental Alat</a></div>
             <div><a href="{{ route('pelanggan') }}" class="hover:text-golden-chestnut-300 transition">Pelanggan</a></div>
             <div><a href="{{ route('intructor') }}" class="hover:text-golden-chestnut-300 transition">Instruktur</a></div>
