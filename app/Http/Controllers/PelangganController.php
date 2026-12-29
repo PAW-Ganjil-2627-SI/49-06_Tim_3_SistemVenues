@@ -38,7 +38,7 @@ class PelangganController extends Controller
             'dibuat_pada' => now(),
         ]);
 
-        return redirect('/')->with('success', 'Pelanggan berhasil ditambahkan!');
+        return redirect('/pelanggan')->with('success', 'Pelanggan berhasil ditambahkan!');
     }
 
     public function edit($id)
@@ -68,7 +68,7 @@ class PelangganController extends Controller
             'level_member' => $request->level_member,
         ]);
 
-        return redirect('/')->with('success', 'Data pelanggan berhasil diperbarui!');
+        return redirect('/pelanggan')->with('success', 'Data pelanggan berhasil diperbarui!');
     }
 
     public function destroy($id)
@@ -76,6 +76,6 @@ class PelangganController extends Controller
         $pelanggan = Pelanggan::findOrFail($id);
         $pelanggan->delete();
 
-        return redirect('/')->with('success', 'Data pelanggan berhasil dihapus!');
+        return redirect('/pelanggan')->with('success', 'Data pelanggan berhasil dihapus!');
     }
 }

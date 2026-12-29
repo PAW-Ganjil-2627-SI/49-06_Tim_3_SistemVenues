@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/pelanggan/simpan', [PelangganController::class, 'store'])->name('pelanggan.save');
     Route::get('/pelanggan/edit/{id}', [PelangganController::class, 'edit'])->name('pelanggan.edit');
     Route::post('/pelanggan/update/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
+    Route::delete('/pelanggan/hapus/{id}', [PelangganController::class, 'destroy'])->name('pelanggan.delete');
 
     Route::get('/intructor', [InstructorController::class, 'index'])->name('intructor');
     Route::get('/intructor/form/{id?}', [InstructorController::class, 'formPage'])->name('intructor.form');
