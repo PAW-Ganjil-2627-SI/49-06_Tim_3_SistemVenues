@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -190,6 +189,7 @@
             display: flex;
             gap: 9px;
             margin-top: 18px;
+            align-items: center;
         }
 
         .edit {
@@ -209,6 +209,10 @@
             border-radius: 7px;
             font-size: 12px;
             cursor: pointer;
+        }
+
+        .hapus:hover {
+            background: #e8c3c3;
         }
 
         .kosong {
@@ -285,7 +289,9 @@
         </div>
 
         @if (session('success'))
-            <div class="pesan">{{ session('success') }}</div>
+            <div class="pesan">
+                {{ session('success') }}
+            </div>
         @endif
 
         <div class="bagian-atas">
@@ -323,15 +329,20 @@
                         </a>
 
                         @if (Auth::user()->role == 'admin')
+
                             <form action="{{ url('/pelanggan/hapus/' . $data->id) }}"
                                   method="POST"
                                   onsubmit="return confirm('Yakin ingin menghapus pelanggan ini?')">
+
                                 @csrf
+                                @method('DELETE')
 
                                 <button type="submit" class="hapus">
                                     Hapus
                                 </button>
+
                             </form>
+
                         @endif
 
                     </div>
