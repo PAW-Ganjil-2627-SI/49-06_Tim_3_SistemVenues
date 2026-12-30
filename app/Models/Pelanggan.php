@@ -12,12 +12,18 @@ class Pelanggan extends Model
 
     public $timestamps = false;
 
+    public function pelatih()
+{
+    return $this->belongsTo(Pelatih::class, 'pelatih_id');
+}
+
     protected $fillable = [
         'nama',
         'email',
         'telepon',
         'alamat',
         'level_member',
-        'dibuat_pada'
+        'dibuat_pada',
+        'pelatih_id'
     ];
 }

@@ -16,6 +16,11 @@ class Pelatih extends Model
 
     public $timestamps = false; 
 
+    public function pelanggans()
+{
+    return $this->hasMany(Pelanggan::class, 'pelatih_id');
+}
+
     protected $fillable = [
         'nama_pelatih',
         'lisensi',

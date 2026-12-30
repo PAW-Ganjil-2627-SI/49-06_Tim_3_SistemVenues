@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -242,6 +242,21 @@
                     </select>
                 </div>
 
+                <!-- Dropdown Pelatih Pribadi -->
+                <div class="form-group">
+                    <label>Pelatih Pribadi</label>
+                    <select name="pelatih_id">
+                        <option value="">Pilih Pelatih</option>
+
+                        @foreach ($pelatihs as $pelatih)
+                            <option value="{{ $pelatih->id }}"
+                                {{ old('pelatih_id', $pelanggan->pelatih_id) == $pelatih->id ? 'selected' : '' }}>
+                                {{ $pelatih->nama }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <div class="button-group">
                     <button type="submit" class="simpan">
                         Simpan Perubahan
@@ -276,4 +291,3 @@
 
 </body>
 </html>
-```

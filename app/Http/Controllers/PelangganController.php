@@ -3,20 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pelanggan;
+use App\Models\Pelatih;
 use Illuminate\Http\Request;
 
 class PelangganController extends Controller
 {
     public function index()
     {
-        $pelanggan = Pelanggan::all();
+        $pelanggan = Pelanggan::with('pelatih')->get();
+        $pelatihs = Pelatih::withCount('pelanggans')->get();
 
-        return view('pelanggan.home', compact('pelanggan'));
+        return view('pelanggan.home', compact('pelanggan', 'pelatihs'));
     }
 
     public function create()
     {
-        return view('pelanggan.tambah-pelanggan');
+        $pelatihs = Pelatih::all();
+
+        return view('pelanggan.tambah-pelanggan', compact('pelatihs'));
     }
 
     public function store(Request $request)
@@ -27,6 +31,7 @@ class PelangganController extends Controller
             'telepon' => 'required',
             'alamat' => 'required',
             'level_member' => 'required',
+            'pelatih_id' => 'nullable|exists:pelatih,id',
         ]);
 
         Pelanggan::create([
@@ -35,6 +40,7 @@ class PelangganController extends Controller
             'telepon' => $request->telepon,
             'alamat' => $request->alamat,
             'level_member' => $request->level_member,
+            'pelatih_id' => $request->pelatih_id,
             'dibuat_pada' => now(),
         ]);
 
@@ -44,8 +50,9 @@ class PelangganController extends Controller
     public function edit($id)
     {
         $pelanggan = Pelanggan::findOrFail($id);
+        $pelatihs = Pelatih::all();
 
-        return view('pelanggan.edit-pelanggan', compact('pelanggan'));
+        return view('pelanggan.edit-pelanggan', compact('pelanggan', 'pelatihs'));
     }
 
     public function update(Request $request, $id)
@@ -56,6 +63,7 @@ class PelangganController extends Controller
             'telepon' => 'required',
             'alamat' => 'required',
             'level_member' => 'required',
+            'pelatih_id' => 'nullable|exists:pelatih,id',
         ]);
 
         $pelanggan = Pelanggan::findOrFail($id);
@@ -66,6 +74,7 @@ class PelangganController extends Controller
             'telepon' => $request->telepon,
             'alamat' => $request->alamat,
             'level_member' => $request->level_member,
+            'pelatih_id' => $request->pelatih_id,
         ]);
 
         return redirect('/pelanggan')->with('success', 'Data pelanggan berhasil diperbarui!');
