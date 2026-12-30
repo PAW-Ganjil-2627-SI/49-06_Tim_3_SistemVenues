@@ -11,6 +11,7 @@ class Perlengkapan extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'lapangan_id',
         'nama',
         'merek',
         'kategori',
@@ -21,8 +22,14 @@ class Perlengkapan extends Model
     ];
 
     protected $casts = [
+        'lapangan_id' => 'integer',
         'tarif' => 'integer',
         'stok_tersedia' => 'integer',
         'stok_disewa' => 'integer',
     ];
+
+    public function lapangan()
+    {
+        return $this->belongsTo(Lapangan::class, 'lapangan_id');
+    }
 }

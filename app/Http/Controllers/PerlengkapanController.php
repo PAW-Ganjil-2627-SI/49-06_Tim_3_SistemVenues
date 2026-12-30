@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lapangan;
 use App\Models\Perlengkapan;
 use Illuminate\Http\Request;
 
@@ -9,19 +10,25 @@ class PerlengkapanController extends Controller
 {
     public function index()
     {
-        $data = Perlengkapan::orderBy('id')->paginate(12);
+        $data = Perlengkapan::with('lapangan')
+            ->orderByRaw('lapangan_id IS NULL DESC')
+            ->orderBy('id')
+            ->paginate(12);
 
         return view('perlengkapan.index', compact('data'));
     }
 
     public function create()
     {
-        return view('perlengkapan.create');
+        $lapangans = Lapangan::orderBy('nama')->get();
+
+        return view('perlengkapan.create', compact('lapangans'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'lapangan_id' => 'nullable|exists:lapangan,id',
             'nama' => 'required|string|max:100',
             'merek' => 'nullable|string|max:80',
             'kategori' => 'required|string|max:50',
@@ -42,12 +49,15 @@ class PerlengkapanController extends Controller
 
     public function edit(Perlengkapan $perlengkapan)
     {
-        return view('perlengkapan.edit', compact('perlengkapan'));
+        $lapangans = Lapangan::orderBy('nama')->get();
+
+        return view('perlengkapan.edit', compact('perlengkapan', 'lapangans'));
     }
 
     public function update(Request $request, Perlengkapan $perlengkapan)
     {
         $validated = $request->validate([
+            'lapangan_id' => 'nullable|exists:lapangan,id',
             'nama' => 'required|string|max:100',
             'merek' => 'nullable|string|max:80',
             'kategori' => 'required|string|max:50',

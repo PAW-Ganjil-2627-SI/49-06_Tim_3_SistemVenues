@@ -36,6 +36,21 @@
     </div>
 
     <div class="form-field">
+        <label for="lapangan_id">Lapangan Peruntukan</label>
+        @php
+            $selectedLapangan = old('lapangan_id', $perlengkapan->lapangan_id ?? '');
+        @endphp
+        <select id="lapangan_id" name="lapangan_id">
+            <option value="">-- Alat umum (semua lapangan) --</option>
+            @foreach($lapangans as $lapangan)
+                <option value="{{ $lapangan->id }}" {{ (string) $selectedLapangan === (string) $lapangan->id ? 'selected' : '' }}>
+                    {{ $lapangan->nama }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+    <div class="form-field">
         <label for="tarif">Tarif per Hari (Rp)</label>
         <input type="number" id="tarif" name="tarif" min="0" placeholder="25000" value="{{ old('tarif', $perlengkapan->tarif ?? '') }}" required>
     </div>

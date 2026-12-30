@@ -26,6 +26,7 @@
                     <th>Perlengkapan</th>
                     <th>Merek</th>
                     <th>Kategori</th>
+                    <th>Lapangan Peruntukan</th>
                     <th>Kondisi</th>
                     <th>Stok</th>
                     <th>Tarif / Hari</th>
@@ -38,6 +39,13 @@
                         <td><strong>{{ $row->nama }}</strong></td>
                         <td>{{ $row->merek ?: '-' }}</td>
                         <td>{{ $row->kategori }}</td>
+                        <td>
+                            @if($row->lapangan)
+                                {{ $row->lapangan->nama }}
+                            @else
+                                <span class="pill pill-neutral">Alat umum</span>
+                            @endif
+                        </td>
                         <td>
                             <span class="pill {{ $row->kondisi === 'Baik' ? 'pill-green' : 'pill-gold' }}">
                                 {{ $row->kondisi }}
