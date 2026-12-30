@@ -6,6 +6,18 @@
     <title>Edit Lapangan - Sistem Venues</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <style></style>
+    @endif
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         body {
             background-color: #FAF6F0;
@@ -32,20 +44,10 @@
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-venue px-4 py-3 mb-4">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a href="{{ route('lapangan.index') }}" class="navbar-brand text-white fw-bold mb-0 text-decoration-none">
-                Sistem Manajemen Venues
-            </a>
-            <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
-                @csrf
-                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
-            </form>
-        </div>
-    </nav>
+    <x-navigation/>
 
-    <div class="container pb-5">
-        <div class="panel-box mx-auto" style="max-width: 720px;">
+    <div class="container pb-5 min-h-screen">
+        <div class="panel-box mx-auto my-6" style="max-width: 720px;">
             <h5 class="fw-bold mb-3">Edit Data Lapangan</h5>
 
             @if ($errors->any())
@@ -107,5 +109,7 @@
             </form>
         </div>
     </div>
+
+    <x-footer/>
 </body>
 </html>

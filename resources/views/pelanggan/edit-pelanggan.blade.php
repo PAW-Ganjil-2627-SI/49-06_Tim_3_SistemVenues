@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -168,19 +167,27 @@
             }
         }
     </style>
+    <title>Edit Pelanggan - Sports Venue</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <style></style>
+    @endif
+
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
+    <x-navigation/>
 
-    <header>
-        <h1>Wakanda Olahraga</h1>
-    </header>
-
-    <main>
-
+    <main class="min-h-screen">
         <div class="judul">
             <h2>Edit Pelanggan</h2>
-            <p>Perbarui data pelanggan dan level keanggotaannya.</p>
         </div>
 
         <div class="form-container">
@@ -247,7 +254,7 @@
                         Simpan Perubahan
                     </button>
 
-                    <a href="{{ url('/') }}" class="reset">
+                    <a href="{{ url('/pelanggan') }}" class="reset">
                         Batal
                     </a>
                 </div>
@@ -270,10 +277,6 @@
 
     </main>
 
-    <footer>
-        Wakanda Olahraga © {{ date('Y') }}
-    </footer>
-
+    <x-footer/>
 </body>
 </html>
-```

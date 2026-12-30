@@ -26,6 +26,10 @@
             background-color: #412F29;
             color: #FAF6F0;
         }
+
+        a {
+            font-style: none;
+        }
     </style>
 @endsection
 

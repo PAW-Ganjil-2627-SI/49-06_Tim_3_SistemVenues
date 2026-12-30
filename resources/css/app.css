@@ -70,3 +70,41 @@
   --color-desert-sand-900: #25170e;
   --color-desert-sand-950: #1a100a;
 }
+
+:root {
+    color-scheme: light;
+}
+
+#app-navbar,
+#app-navbar *,
+#app-navbar *::before,
+#app-navbar *::after {
+    box-sizing: border-box;
+}
+
+#app-navbar a {
+    color: inherit;
+    text-decoration: none;
+}
+
+#app-navbar ul,
+#app-navbar ol,
+#app-navbar p,
+#app-navbar h1,
+#app-navbar h2,
+#app-navbar h3 {
+    margin: 0;
+    padding: 0;
+}
+
+#app-navbar ul,
+#app-navbar ol {
+    list-style: none;
+}
+
+#app-navbar button {
+    background-color: transparent;
+    border-width: 0;
+    font: inherit;
+    color: inherit;
+}
