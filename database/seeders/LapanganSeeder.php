@@ -18,5 +18,9 @@ class LapanganSeeder extends Seeder
             ['nama' => 'Badminton 1'],
             ['kategori' => 'Indoor', 'jenis' => 'Badminton', 'panjang' => 13.4, 'lebar' => 6.1, 'status' => 'Tersedia']
         );
+        Lapangan::updateOrCreate(
+          ['nama' => 'Basket Utama'],
+         ['kategori' => 'Outdoor', 'jenis' => 'Basket', 'panjang' => 28, 'lebar' => 15, 'status' => 'Tersedia']
+        );
     }
 }

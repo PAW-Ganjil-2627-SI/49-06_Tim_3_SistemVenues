@@ -67,6 +67,15 @@
                     <div class="fs-3 fw-bold text-warning">{{ $lapangans->where('status', '!=', 'Tersedia')->count() }}</div>
                 </div>
             </div>
+                <div class="panel-box mb-4".
+                        <h5 class="fw-bold">Jumlah Lapangan Per Pelatih </h5>
+                        <ul class="mb-0">
+                            @foreach ($rekap as $r)
+                            <li>{{ $r->nama_pelatih}}:
+                                {{ $4->lapangan_count}} lapangan</li>
+                                @endforeach
+                        </ul>
+                        </div>
         </div>
 
         @if (auth()->user()?->isAdmin())
@@ -103,7 +112,6 @@
                             <label for="lebar" class="form-label small fw-semibold">Lebar (m)</label>
                             <input id="lebar" type="number" step="0.01" name="lebar" value="{{ old('lebar') }}" class="form-control" required>
                         </div>
-
                         <div class="col-md-4">
                             <label for="status" class="form-label small fw-semibold">Status</label>
                             <select id="status" name="status" class="form-select" required>
@@ -112,7 +120,6 @@
                                 <option value="Tidak Aktif" {{ old('status') === 'Tidak Aktif' ? 'selected' : '' }}>Tidak Aktif</option>
                             </select>
                         </div>
-
                         <div class="col-12">
                             <button type="submit" class="btn btn-venue w-100 py-2 fw-semibold">Simpan Lapangan</button>
                         </div>

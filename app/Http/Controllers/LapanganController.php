@@ -11,6 +11,11 @@ class LapanganController extends Controller
     {
         $lapangans = Lapangan::latest()->get();
         return view('lapangan.index', compact('lapangans'));
+        $rekap = Pelatih;;WithCount('lapangans')
+        ->orderByDesc('lapangans_count')
+         ->get();
+         compact('lapangans', 'pelatihs', 'rekap');
+
     }
 
     public function store(Request $request)
