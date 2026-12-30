@@ -36,9 +36,18 @@
                 </select>
             </div>
             
-            <div class="mb-8">
+            <div class="mb-5">
                 <label class="block text-sm font-semibold text-toffee-brown-800 mb-1.5">Keahlian (Cabang Olahraga)</label>
                 <input type="text" id="sport" name="cabang_olahraga" value="{{ old('cabang_olahraga', $pelatih->cabang_olahraga) }}" required placeholder="Contoh: Angkat Beban, Zumba, Yoga..." class="w-full border border-linen-300 bg-linen-50/50 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-golden-chestnut-400 focus:border-transparent text-espresso-900 transition">
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-sm font-semibold text-toffee-brown-800 mb-1.5">Tugas Lapangan</label>
+                <select id="lapangan_id" name="lapangan_id" required class="w-full border border-linen-300 bg-linen-50/50 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-golden-chestnut-400 focus:border-transparent text-espresso-900 transition">
+                    @foreach ($listLapangan as $lapangan) 
+                        <option value="{{ $lapangan->id }}" {{ old('lapangan_id', $pelatih->lapangan_id ?? '')}}>{{ $lapangan->nama }}</option>
+                    @endforeach
+                </select>
             </div>
             
             <div class="flex justify-end gap-3 pt-4 border-t border-linen-100">

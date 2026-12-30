@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\StatusPelatih;
+use App\Models\Lapangan;
 
 class Pelatih extends Model
 {
@@ -22,6 +23,7 @@ class Pelatih extends Model
         'jenis_lisensi',
         'cabang_olahraga',
         'status',
+        'lapangan_id',
     ];
 
     protected $attributes = [
@@ -31,4 +33,8 @@ class Pelatih extends Model
     protected $casts = [
         'status' => StatusPelatih::class,
     ];
+
+    public function lapangan() {
+        return $this->belongsTo(Lapangan::class, 'lapangan_id', 'id');
+    }
 }

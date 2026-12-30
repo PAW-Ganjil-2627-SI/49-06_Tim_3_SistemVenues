@@ -11,16 +11,15 @@
         </div>
         <div class="flex flex-col justify-between items-center mb-6 gap-4">
             <div class="flex w-full gap-3">
-                <div class="relative w-full">
-                    <i data-lucide="search" class="absolute left-3 top-2.5 w-5 h-5 text-linen-400"></i>
-                    <input type="text" placeholder="Cari nama atau lisensi..." class="w-full pl-10 pr-4 py-2 border border-linen-200 rounded-lg focus:outline-none focus:border-golden-chestnut-400 focus:ring-1 focus:ring-golden-chestnut-400 text-sm">
-                </div>
-                <select class="border border-linen-200 rounded-lg px-6 py-2 text-sm text-espresso-900 focus:outline-none focus:border-golden-chestnut-400">
-                    <option value="">Semua Keahlian</option>
-                    <option value="angkat-beban">Angkat Beban</option>
-                    <option value="yoga">Yoga</option>
-                    <option value="zumba">Zumba</option>
-                </select>
+                <form method="GET" action="{{route('intructor')}}">
+                    <select name="lapangan_id">
+                        @foreach ($listLapangan as $lapangan)
+                            <option value="{{$lapangan->id}}">{{$lapangan->nama}}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit">Filter</button>
+                    <a href="{{route('intructor')}}">Tampilkan Semua</a>
+                </form>
             </div>
         </div>
             
@@ -49,12 +48,12 @@
                             </span>
                         </td>
                         <td class="p-4 flex justify-center gap-3">
-                            <a href="{{ route('intructor.form', $row->id) }}" title="Edit" class="text-toffee-brown-500 hover:text-toffee-brown-800"><i data-lucide="edit" class="w-4 h-4"></i></a>
+                            <a href="{{ route('intructor.form', $row->id) }}" title="Edit" class="text-toffee-brown-500 hover:text-toffee-brown-800">Edit</a>
                             @if(Auth::user()->isAdmin())
                             <form action="{{ route('intructor.delete', $row->id) }}" method="POST" style="display: inline-block;">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-espresso-400 hover:text-espresso-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                <button type="submit" class="text-espresso-400 hover:text-espresso-700">Delete</button>
                             </form>
                             @endif
                         </td>
