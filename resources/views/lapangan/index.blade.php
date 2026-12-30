@@ -67,15 +67,6 @@
                     <div class="fs-3 fw-bold text-warning">{{ $lapangans->where('status', '!=', 'Tersedia')->count() }}</div>
                 </div>
             </div>
-                <div class="panel-box mb-4".
-                        <h5 class="fw-bold">Jumlah Lapangan Per Pelatih </h5>
-                        <ul class="mb-0">
-                            @foreach ($rekap as $r)
-                            <li>{{ $r->nama_pelatih}}:
-                                {{ $4->lapangan_count}} lapangan</li>
-                                @endforeach
-                        </ul>
-                        </div>
         </div>
 
         @if (auth()->user()?->isAdmin())
