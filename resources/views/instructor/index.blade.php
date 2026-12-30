@@ -50,13 +50,13 @@
                         </td>
                         <td class="p-4 flex justify-center gap-3">
                             <a href="{{ route('intructor.form', $row->id) }}" title="Edit" class="text-toffee-brown-500 hover:text-toffee-brown-800"><i data-lucide="edit" class="w-4 h-4"></i></a>
-                            @role('admin')
+                            @if(Auth::user()->isAdmin())
                             <form action="{{ route('intructor.delete', $row->id) }}" method="POST" style="display: inline-block;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-espresso-400 hover:text-espresso-700"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                             </form>
-                            @endrole
+                            @endif
                         </td>
                     </tr>
                     @endforeach
